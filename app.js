@@ -2,7 +2,7 @@
 ═══════════════════════════════════════════════════════════════
 SALUD-CONECTA AI — App Principal
 ═══════════════════════════════════════════════════════════════
-📌 VERSIÓN: 7.3.3
+📌 VERSIÓN: 7.3.4
 📌 CAMBIOS: Maintenance Update · Database Clean up
 ═══════════════════════════════════════════════════════════════
 */
@@ -539,10 +539,10 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   // ═══════════════════════════════════════════════════════════════
-  //  CLAUDE API — VÍA PROXY BACKEND (worker.js)
+  //  GROQ API — VÍA PROXY BACKEND (worker.js)
   //  La API key vive en el servidor. El usuario nunca la ve ni toca.
   // ═══════════════════════════════════════════════════════════════
-  async function callClaudeAPI(userMessage) {
+  async function callGroqAPI(userMessage) {
     // Añadir mensaje al historial
     appState.conversationHistory.push({ role: 'user', content: userMessage });
 
@@ -1247,7 +1247,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     try {
       showTyping(true);
-      // ── GESTIÓN DE CONTEXTO (Mejorado v7.3.3: Conversacional-First) ──
+      // ── GESTIÓN DE CONTEXTO (Mejorado v7.3.4: Conversacional-First) ──
       let contextData = { meds: [], symptoms: [], centers: [] };
       
       // 1. Recolectar Medicamentos
@@ -1310,7 +1310,7 @@ document.addEventListener('DOMContentLoaded', () => {
         : text;
 
       // Si el worker falla (sin internet, no desplegado), usa respuestas básicas automáticamente
-      const response = await callClaudeAPI(textWithContext);
+      const response = await callGroqAPI(textWithContext);
       if (response) {
         const urgency = detectUrgencyFromResponse(response);
         addMessage(response, 'ai', urgency, getShortTime());
@@ -1393,7 +1393,7 @@ document.addEventListener('DOMContentLoaded', () => {
     lines.push('=======================================');
     lines.push(`Fecha: ${now}`);
     lines.push(`Ubicación: ${includeLocationCheckbox?.checked ? 'Granada, Nicaragua' : '[Ocultada]'}`);
-    lines.push(`Versión: 7.3.3`);
+    lines.push(`Versión: 7.3.4`);
     lines.push('');
 
     if (includeSummaryCheckbox?.checked) {
@@ -1427,7 +1427,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     lines.push('-------------------------------------------');
     lines.push('⚠️ No es diagnóstico médico. Emergencias: 128');
-    lines.push('Salud-Conecta AI v7.3.3');
+    lines.push('Salud-Conecta AI v7.3.4');
     return lines.join('\n');
   }
 
@@ -1944,5 +1944,5 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  console.log('🏥 Salud-Conecta AI v7.3.3 iniciada · Worker:', WORKER_URL);
+  console.log('🏥 Salud-Conecta AI v7.3.4 iniciada · Worker:', WORKER_URL);
 });

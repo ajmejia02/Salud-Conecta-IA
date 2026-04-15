@@ -16,7 +16,7 @@ BASE DE DATOS DE SALUD — Salud-Conecta AI (Granada, Nicaragua)
 ═══════════════════════════════════════════════════════════════
 */
 
-const VERSION_BASE_DATOS = '7.3.3';
+const VERSION_BASE_DATOS = '7.3.4';
 const ULTIMA_ACTUALIZACION = '2026-03-25';
 
 // ═══════════════════════════════════════════════════════════════

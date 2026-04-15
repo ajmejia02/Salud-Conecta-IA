@@ -2,7 +2,7 @@
   "name": "Salud-Conecta AI",
   "short_name": "SaludConecta AI",
   "description": "Orientación de salud preventiva con IA para Granada, Nicaragua.",
-  "version": "7.3.3",
+  "version": "7.3.4",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

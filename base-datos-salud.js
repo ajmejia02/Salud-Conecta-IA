@@ -24,6 +24,21 @@ const ULTIMA_ACTUALIZACION = '2026-03-25';
 // ═══════════════════════════════════════════════════════════════
 const HOSPITALES = [
   {
+    id: 1001,
+    categoria: 'hospital',
+    nombre: 'Hospital (Nuevo)',
+    direccion: 'Dirección no especificada',
+    telefono: 'No especificado',
+    emergencia: true,
+    lat: 11.93751258451662, lng: -85.97694047830741,
+    horario: '24 horas',
+    servicios: ['urgencias'],
+    disponible: true, verificado: true,
+    barrio: 'Centro',
+    notas: 'Hospital agregado manualmente',
+    seguros: ['Atención gratuita']
+  },
+  {
     id: 1,
     categoria: 'hospital',
     nombre: 'Hospital Amistad Japón Nicaragua',
@@ -74,6 +89,45 @@ const HOSPITALES = [
 //  🏥 CLÍNICAS / CENTROS DE SALUD
 // ═══════════════════════════════════════════════════════════════
 const CLINICAS = [
+  {
+    id: 2001, categoria: 'clinica',
+    nombre: 'Centro de Salud 1',
+    direccion: 'Dirección no especificada',
+    telefono: 'No especificado', emergencia: false,
+    lat: 11.937929999199152, lng: -85.95610272256765,
+    horario: 'Horario no especificado',
+    servicios: ['consulta'],
+    disponible: true, verificado: true,
+    barrio: 'Centro',
+    notas: 'Centro agregado manualmente.',
+    seguros: ['Atención gratuita']
+  },
+  {
+    id: 2002, categoria: 'clinica',
+    nombre: 'Centro de Salud 2',
+    direccion: 'Dirección no especificada',
+    telefono: 'No especificado', emergencia: false,
+    lat: 11.924564125078598, lng: -85.95523550205291,
+    horario: 'Horario no especificado',
+    servicios: ['consulta'],
+    disponible: true, verificado: true,
+    barrio: 'Centro',
+    notas: 'Centro agregado manualmente.',
+    seguros: ['Atención gratuita']
+  },
+  {
+    id: 2003, categoria: 'clinica',
+    nombre: 'Centro de Salud 3',
+    direccion: 'Dirección no especificada',
+    telefono: 'No especificado', emergencia: false,
+    lat: 11.940330216500232, lng: -85.95055664859392,
+    horario: 'Horario no especificado',
+    servicios: ['consulta'],
+    disponible: true, verificado: true,
+    barrio: 'Centro',
+    notas: 'Centro agregado manualmente.',
+    seguros: ['Atención gratuita']
+  },
   {
     id: 4, categoria: 'clinica',
     nombre: 'Centro de Salud Naciones Unidas',
@@ -215,100 +269,28 @@ const LABORATORIOS = [
 // ═══════════════════════════════════════════════════════════════
 const FARMACIAS = [
   {
-    id: 12, categoria: 'farmacia',
-    nombre: 'Farmacia Del Pueblo',
-    direccion: 'Parque Central, Granada',
-    telefono: '2552-5000', emergencia: true,
-    lat: 11.9340, lng: -85.9565,
-    horario: '24 horas',
-    servicios: ['medicamentos','consultorio_farmaceutico','toma_presion','medicion_glucosa'],
+    id: 3001, categoria: 'farmacia',
+    nombre: 'Farmacia 1',
+    direccion: 'Dirección no especificada',
+    telefono: 'No especificado', emergencia: false,
+    lat: 11.936598352548664, lng: -85.96096410551652,
+    horario: 'Horario no especificado',
+    servicios: ['medicamentos'],
     disponible: true, verificado: true,
     barrio: 'Centro',
-    notas: 'Farmacia 24 horas. Precios económicos.'
+    notas: 'Farmacia agregada manualmente.'
   },
   {
-    id: 13, categoria: 'farmacia',
-    nombre: 'Farmacia San Nicolás',
-    direccion: 'Calle La Calzada, Granada',
-    telefono: '2552-6000', emergencia: false,
-    lat: 11.9355, lng: -85.9545,
-    horario: '7am-10pm',
-    servicios: ['medicamentos','productos_naturales','cosmeticos','vitaminas'],
-    disponible: true, verificado: true,
-    barrio: 'La Calzada',
-    notas: 'Amplia variedad de productos naturales.'
-  },
-  {
-    id: 14, categoria: 'farmacia',
-    nombre: 'Farmacia Cruz Verde',
-    direccion: 'Centro Comercial, Granada',
-    telefono: '2552-7000', emergencia: false,
-    lat: 11.9330, lng: -85.9555,
-    horario: '8am-9pm',
-    servicios: ['medicamentos','cosmeticos','vitaminas','cuidado_bebe','leche_formula'],
+    id: 3002, categoria: 'farmacia',
+    nombre: 'Farmacia 2',
+    direccion: 'Dirección no especificada',
+    telefono: 'No especificado', emergencia: false,
+    lat: 11.929154866999902, lng: -85.95551978056162,
+    horario: 'Horario no especificado',
+    servicios: ['medicamentos'],
     disponible: true, verificado: true,
     barrio: 'Centro',
-    notas: 'Especializada en productos para bebés.'
-  },
-  {
-    id: 15, categoria: 'farmacia',
-    nombre: 'Farmacia Guadalajara',
-    direccion: 'Barrio San Antonio, Granada',
-    telefono: '2552-8000', emergencia: false,
-    lat: 11.9325, lng: -85.9535,
-    horario: '7am-9pm',
-    servicios: ['medicamentos','consultorio_farmaceutico','toma_presion'],
-    disponible: true, verificado: true,
-    barrio: 'San Antonio',
-    notas: 'Servicio de consulta farmacéutica gratis.'
-  },
-  {
-    id: 16, categoria: 'farmacia',
-    nombre: 'Farmacia Bíblica',
-    direccion: 'Calle El Caimito, del Parque Central 3.5c al lago, Granada',
-    telefono: '2552-1234', emergencia: false,
-    lat: 11.9305, lng: -85.9498,
-    horario: '8am-8pm',
-    servicios: ['medicamentos','vitaminas','cuidado_personal'],
-    disponible: true, verificado: true,
-    barrio: 'Centro',
-    notas: 'Ubicada cerca de la zona turística de La Calzada.'
-  },
-  {
-    id: 17, categoria: 'farmacia',
-    nombre: 'Farmacia El Socorro',
-    direccion: 'Calle El Arsenal, costado sur Iglesia San Francisco, Granada',
-    telefono: '2552-4567', emergencia: false,
-    lat: 11.9322, lng: -85.9515,
-    horario: '7:30am-9pm',
-    servicios: ['medicamentos','toma_presion','inyectologia'],
-    disponible: true, verificado: true,
-    barrio: 'Centro',
-    notas: 'Frente al Convento San Francisco.'
-  },
-  {
-    id: 18, categoria: 'farmacia',
-    nombre: 'Farmacia Adriana',
-    direccion: 'Costado norte del Cementerio, Granada',
-    telefono: '2552-7890', emergencia: false,
-    lat: 11.9321, lng: -85.9652,
-    horario: '8am-8pm',
-    servicios: ['medicamentos','productos_lacteos','aseo_personal'],
-    disponible: true, verificado: true,
-    barrio: 'Cementerio',
-    notas: 'Atención cercana al cementerio general.'
-  },
-  {
-    id: 19, categoria: 'farmacia',
-    nombre: 'Farmacia El Galeno',
-    direccion: 'Barrio Campo de Aterrizaje, Granada',
-    telefono: '2552-9988', emergencia: false,
-    lat: 11.9300, lng: -85.9720,
-    horario: '7am-10pm',
-    servicios: ['medicamentos','consulta_farmaceutica'],
-    disponible: true, verificado: true,
-    barrio: 'Campo de Aterrizaje',
-    notas: 'Servicio 15.5 horas al día.'
+    notas: 'Farmacia agregada manualmente.'
   }
 ];
 

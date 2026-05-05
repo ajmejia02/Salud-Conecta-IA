@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conceptos Básicos de JavaScript</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        h1, h2, h3 {
+            color: #2E7DBB;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        section {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        .demo-box {
+            background: #e9f5ff;
+            padding: 15px;
+            border-left: 4px solid #2E7DBB;
+            margin-top: 10px;
+        }
+        button {
+            background-color: #2E7DBB;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        button:hover {
+            background-color: #1a5282;
+        }
+        input[type="text"], input[type="email"] {
+            padding: 8px;
+            width: 100%;
+            max-width: 300px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .hidden {
+            display: none;
+        }
+        .highlight {
+            background-color: yellow;
+            font-weight: bold;
+        }
+        .error {
+            color: red;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Conceptos Básicos de JavaScript</h1>
+    <p>Esta página demuestra interactivamente varios conceptos fundamentales de JavaScript que pediste aprender.</p>
+
+    <!-- 1. EVENTOS -->
+    <section>
+        <h2>1. Eventos</h2>
+        <p>Los eventos son acciones o sucesos que ocurren en el sistema (generalmente interacciones del usuario) a los que JavaScript puede reaccionar.</p>
+
+        <div class="demo-box">
+            <h3>onclick</h3>
+            <p>Se dispara cuando el usuario hace clic en un elemento.</p>
+            <button onclick="saludar()">Haz clic aquí (onclick)</button>
+        </div>
+
+        <div class="demo-box">
+            <h3>onchange</h3>
+            <p>Se dispara cuando el valor de un elemento (como un input o select) ha cambiado y pierde el foco.</p>
+            <input type="text" id="inputCambio" onchange="mostrarCambio()" placeholder="Escribe algo y presiona Enter o haz clic fuera">
+            <p id="resultadoCambio"></p>
+        </div>
+
+        <div class="demo-box">
+            <h3>onmouseover</h3>
+            <p>Se dispara cuando el puntero del ratón se mueve sobre un elemento.</p>
+            <div onmouseover="cambiarColor(this)" style="padding: 20px; background-color: #ddd; text-align: center; cursor: pointer;">
+                Pasa el ratón sobre mí (onmouseover)
+            </div>
+        </div>
+
+        <div class="demo-box">
+            <h3>onkeyup</h3>
+            <p>Se dispara cuando el usuario suelta una tecla del teclado.</p>
+            <input type="text" id="inputTecla" onkeyup="copiarTexto()" placeholder="Escribe algo...">
+            <p>Escribiste: <span id="resultadoTecla"></span></p>
+        </div>
+    </section>
+
+    <!-- 2. MANIPULACIÓN BÁSICA DEL DOM -->
+    <section>
+        <h2>2. Manipulación básica del DOM</h2>
+        <p>El <strong>DOM</strong> (Document Object Model) es la representación estructurada del documento HTML. JavaScript puede usarlo para cambiar el documento dinámicamente.</p>
+
+        <div class="demo-box">
+            <h3>Acceso y Modificación</h3>
+            <p id="textoOriginal">Este es el texto original.</p>
+
+            <button onclick="cambiarConId()">Usar getElementById() y textContent</button>
+            <br><br>
+            <div id="contenedorHtml">
+                <span>Contenido original del div.</span>
+            </div>
+            <button onclick="cambiarConQuerySelector()">Usar querySelector() e innerHTML</button>
+        </div>
+    </section>
+
+    <!-- 3. FORMULARIOS Y VALIDACIÓN -->
+    <section>
+        <h2>3. Formularios y Validación</h2>
+        <p>Capturar datos del usuario y asegurar que sean correctos antes de enviarlos o procesarlos.</p>
+
+        <div class="demo-box">
+            <form id="miFormulario" onsubmit="validarFormulario(event)">
+                <label for="nombreUsuario">Nombre:</label><br>
+                <input type="text" id="nombreUsuario" placeholder="Tu nombre"><br>
+                <span id="errorNombre" class="error"></span><br>
+
+                <label for="emailUsuario">Email:</label><br>
+                <input type="text" id="emailUsuario" placeholder="Tu correo"><br>
+                <span id="errorEmail" class="error"></span><br><br>
+
+                <button type="submit">Enviar Formulario</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- 4. MANIPULACIÓN DE ESTILOS -->
+    <section>
+        <h2>4. Manipulación de Estilos con JavaScript</h2>
+
+        <div class="demo-box">
+            <h3>Cambiar colores y clases</h3>
+            <p id="textoEstilo">Este texto cambiará de estilo.</p>
+
+            <button onclick="cambiarColorDirecto()">Cambiar Color (Style)</button>
+            <button onclick="alternarClase()">Aplicar/Quitar Clase (classList)</button>
+            <button onclick="mostrarOcultar()">Mostrar/Ocultar (Display)</button>
+        </div>
+    </section>
+
+    <!-- 5. MENSAJES Y RETROALIMENTACIÓN -->
+    <section>
+        <h2>5. Mensajes y Retroalimentación</h2>
+        <p>Formas de comunicarnos con el usuario o con el desarrollador.</p>
+
+        <div class="demo-box">
+            <button onclick="mostrarAlerta()">Mostrar alert()</button>
+            <button onclick="escribirConsola()">Escribir en console.log()</button>
+            <p><i>Abre las herramientas de desarrollador de tu navegador (F12) y ve a la pestaña "Consola" para ver el resultado de console.log()</i></p>
+        </div>
+    </section>
+</div>
+
+<script>
+    // --- 1. EVENTOS ---
+    function saludar() {
+        // Ejemplo de onclick combinado con alert()
+        alert('¡Hola! Has hecho clic en el botón.');
+    }
+
+    function mostrarCambio() {
+        let input = document.getElementById('inputCambio');
+        let resultado = document.getElementById('resultadoCambio');
+        resultado.textContent = 'El valor ha cambiado a: ' + input.value;
+    }
+
+    function cambiarColor(elemento) {
+        elemento.style.backgroundColor = '#a2d2ff';
+        // Volver al color original cuando el ratón sale
+        elemento.onmouseout = function() {
+            elemento.style.backgroundColor = '#ddd';
+        }
+    }
+
+    function copiarTexto() {
+        let input = document.getElementById('inputTecla');
+        let resultado = document.getElementById('resultadoTecla');
+        resultado.textContent = input.value;
+    }
+
+    // --- 2. MANIPULACIÓN DEL DOM ---
+    function cambiarConId() {
+        // getElementById: Selecciona un elemento por su ID único.
+        let elemento = document.getElementById('textoOriginal');
+        // textContent: Cambia solo el texto plano, sin interpretar HTML.
+        elemento.textContent = '¡El texto fue cambiado usando getElementById y textContent!';
+    }
+
+    function cambiarConQuerySelector() {
+        // querySelector: Selecciona el primer elemento que coincida con el selector CSS.
+        let contenedor = document.querySelector('#contenedorHtml');
+        // innerHTML: Permite insertar etiquetas HTML dentro del elemento.
+        contenedor.innerHTML = '<strong>¡Contenido cambiado!</strong> Ahora tiene formato HTML usando <em>innerHTML</em>.';
+    }
+
+    // --- 3. FORMULARIOS Y VALIDACIÓN ---
+    function validarFormulario(evento) {
+        // Prevenir que el formulario recargue la página
+        evento.preventDefault();
+
+        let nombre = document.getElementById('nombreUsuario').value;
+        let email = document.getElementById('emailUsuario').value;
+        let errorNombre = document.getElementById('errorNombre');
+        let errorEmail = document.getElementById('errorEmail');
+
+        let esValido = true;
+
+        // Limpiar errores previos
+        errorNombre.textContent = '';
+        errorEmail.textContent = '';
+
+        // Validación: Campos vacíos
+        if (nombre.trim() === '') {
+            errorNombre.textContent = 'El nombre no puede estar vacío.';
+            esValido = false;
+        }
+
+        // Validación: Formato básico (contiene @)
+        if (email.trim() === '') {
+            errorEmail.textContent = 'El email no puede estar vacío.';
+            esValido = false;
+        } else if (!email.includes('@')) {
+            errorEmail.textContent = 'El email debe contener un "@".';
+            esValido = false;
+        }
+
+        if (esValido) {
+            alert('¡Formulario enviado correctamente!\nNombre: ' + nombre + '\nEmail: ' + email);
+            // Opcional: limpiar el formulario
+            document.getElementById('miFormulario').reset();
+        }
+    }
+
+    // --- 4. MANIPULACIÓN DE ESTILOS ---
+    function cambiarColorDirecto() {
+        let elemento = document.getElementById('textoEstilo');
+        // Cambiar el color modificando la propiedad style directamente
+        if(elemento.style.color === 'red') {
+             elemento.style.color = '#333';
+        } else {
+             elemento.style.color = 'red';
+        }
+    }
+
+    function alternarClase() {
+        let elemento = document.getElementById('textoEstilo');
+        // classList.toggle: Añade la clase si no la tiene, la quita si ya la tiene.
+        elemento.classList.toggle('highlight');
+    }
+
+    function mostrarOcultar() {
+        let elemento = document.getElementById('textoEstilo');
+        // Alternar visualización comprobando el estilo actual o la clase
+        elemento.classList.toggle('hidden');
+    }
+
+    // --- 5. MENSAJES ---
+    function mostrarAlerta() {
+        // alert(): Muestra una ventana emergente bloqueante al usuario.
+        alert('Este es un mensaje de alerta usando alert().');
+    }
+
+    function escribirConsola() {
+        // console.log(): Imprime mensajes en la consola del navegador, útil para depurar (debugging).
+        console.log('¡Hola Consola! Este mensaje es para el desarrollador.');
+        console.log('Puedes imprimir variables también:', { usuario: 'Prueba', id: 123 });
+        alert('Mensaje enviado a la consola. Presiona F12 para verlo.');
+    }
+</script>
+
+</body>
+</html>

@@ -52,13 +52,21 @@ document.addEventListener('DOMContentLoaded', () => {
   // ═══════════════════════════════════════════════════════════════
 
   // Helpers de storage para usuarios
-  function hashPin(pin) {
-    // Hash simple para no guardar el PIN en texto plano
+
+  function hashPinLegacy(pin) {
     let h = 0;
     for (let i = 0; i < pin.length; i++) {
       h = (Math.imul(31, h) + pin.charCodeAt(i)) | 0;
     }
     return h.toString(36);
+  }
+
+  async function hashPin(pin) {
+    const encoder = new TextEncoder();
+    const data = encoder.encode(pin);
+    const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
   }
 
   function getUsers() {
@@ -149,10 +157,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const modal   = document.getElementById('privacy-modal');
     const content = document.getElementById('app-content');
     if (localStorage.getItem('sc_consent') === 'true') {
-      if (modal) modal.style.display = 'none';
+      if (modal && modal.open) modal.close();
       if (content) content.style.display = 'block';
     } else {
-      if (modal) modal.style.display = 'flex';
+      if (modal && !modal.open) modal.showModal();
       if (content) content.style.display = 'none';
     }
   }
@@ -175,14 +183,25 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ── Login ──
-  window.doLogin = function() {
+  window.doLogin = async function() {
     const pin = getPinValue('login-p');
     if (pin.length !== 4) {
       showAuthError('login-error', 'Ingresá los 4 dígitos de tu PIN.');
       return;
     }
     const users = getUsers();
-    const userId = Object.keys(users).find(id => users[id].pinHash === hashPin(pin));
+    const pinHashed = await hashPin(pin);
+    const legacyHash = hashPinLegacy(pin);
+    let userId = Object.keys(users).find(id => users[id].pinHash === pinHashed);
+
+    // Migrate legacy hash to new hash
+    if (!userId) {
+      userId = Object.keys(users).find(id => users[id].pinHash === legacyHash);
+      if (userId) {
+         users[userId].pinHash = pinHashed;
+         saveUsers(users);
+      }
+    }
     if (!userId) {
       showAuthError('login-error', 'PIN incorrecto. Intentá de nuevo.');
       shakePins('login-p');
@@ -194,7 +213,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   // ── Registro ──
-  window.doRegister = function() {
+  window.doRegister = async function() {
     const name = document.getElementById('reg-name')?.value.trim();
     const pin  = getPinValue('reg-p');
 
@@ -209,7 +228,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const userId  = 'user_' + Date.now();
     const users   = getUsers();
-    users[userId] = { pinHash: hashPin(pin), createdAt: new Date().toISOString() };
+    const pinHashed = await hashPin(pin);
+    users[userId] = { pinHash: pinHashed, createdAt: new Date().toISOString() };
     saveUsers(users);
     saveUserProfile(userId, { name });
 
@@ -1616,15 +1636,15 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Emergencia
-  if (btnEmergency)      btnEmergency.addEventListener('click', () => { if (emergencyModal) emergencyModal.style.display = 'flex'; });
-  if (btnCloseEmergency) btnCloseEmergency.addEventListener('click', () => { if (emergencyModal) emergencyModal.style.display = 'none'; });
-  if (btnShowMapEmergency) btnShowMapEmergency.addEventListener('click', () => { if (emergencyModal) emergencyModal.style.display = 'none'; showNearbyHealthCenters(); });
-  if (emergencyModal)    emergencyModal.addEventListener('click', e => { if (e.target === emergencyModal) emergencyModal.style.display = 'none'; });
+  if (btnEmergency)      btnEmergency.addEventListener('click', () => { if (emergencyModal) emergencyModal.showModal(); });
+  if (btnCloseEmergency) btnCloseEmergency.addEventListener('click', () => { if (emergencyModal) emergencyModal.close(); });
+  if (btnShowMapEmergency) btnShowMapEmergency.addEventListener('click', () => { if (emergencyModal) emergencyModal.close(); showNearbyHealthCenters(); });
+  if (emergencyModal)    emergencyModal.addEventListener('click', e => { if (e.target === emergencyModal) emergencyModal.close(); });
 
   // Exportar conversación
-  if (btnExport)      btnExport.addEventListener('click', () => { if (exportModal) { exportModal.style.display = 'flex'; if (exportFeedback) exportFeedback.style.display = 'none'; } });
-  if (btnCloseExport) btnCloseExport.addEventListener('click', () => { if (exportModal) exportModal.style.display = 'none'; });
-  if (exportModal)    exportModal.addEventListener('click', e => { if (e.target === exportModal) exportModal.style.display = 'none'; });
+  if (btnExport)      btnExport.addEventListener('click', () => { if (exportModal) { exportModal.showModal(); if (exportFeedback) exportFeedback.style.display = 'none'; } });
+  if (btnCloseExport) btnCloseExport.addEventListener('click', () => { if (exportModal) exportModal.close(); });
+  if (exportModal)    exportModal.addEventListener('click', e => { if (e.target === exportModal) exportModal.close(); });
   if (btnExportTxt)   btnExportTxt.addEventListener('click', () => {
     const blob = new Blob([getChatHistory()], { type: 'text/plain;charset=utf-8' });
     downloadBlob(blob, `salud-conecta-${new Date().toISOString().slice(0,10).replace(/-/g,'')}.txt`);
@@ -1730,7 +1750,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (chatMessages?.parentElement) chatMessages.parentElement.style.display = 'none';
   }
 
-  function saveProfile() {
+  async function saveProfile() {
     if (!appState.currentUser) return;
 
     const get    = id => document.getElementById(id)?.value?.trim() || '';
@@ -1765,7 +1785,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (newPin.length === 4) {
       const users = getUsers();
       if (users[appState.currentUser]) {
-        users[appState.currentUser].pinHash = hashPin(newPin);
+        users[appState.currentUser].pinHash = await hashPin(newPin);
         saveUsers(users);
       }
     }
@@ -1818,7 +1838,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (btnEnter) btnEnter.addEventListener('click', () => {
     localStorage.setItem('sc_consent', 'true');
-    if (privacyModal) privacyModal.style.display = 'none';
+    if (privacyModal) privacyModal.close();
     if (appContent)   appContent.style.display   = 'block';
   });
 

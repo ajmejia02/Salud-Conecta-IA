@@ -1112,3 +1112,50 @@ body {
   .update-banner-text p { display: none; }
   .btn-update { padding: 8px 14px; font-size: 0.82rem; }
 }
+
+/* Correcciones para dialog */
+dialog.modal-overlay {
+  border: none;
+  background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(4px);
+  margin: auto; /* center it */
+  max-width: 100%;
+  max-height: 100%;
+  width: 100vw;
+  height: 100vh;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+dialog.modal-overlay:not([open]) {
+  display: none;
+}
+
+dialog::backdrop {
+  background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(4px);
+}
+
+/* Modo Oscuro */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:             #0f172a;
+    --surface:        #1e293b;
+    --text:           #e2e8f0;
+    --text-sec:       #94a3b8;
+    --border:         #334155;
+    --primary-light:  #1e293b;
+    --ai-bubble:      #1e293b;
+    --danger-light:   #451a1a;
+    --warning-light:  #422f0c;
+    --green-light:    #163321;
+    --teal-light:     #162836;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+  }
+}

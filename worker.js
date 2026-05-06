@@ -79,8 +79,14 @@ export default {
     catch { return jsonError('Petición inválida', 400); }
 
     const { messages } = body;
-    if (!Array.isArray(messages) || messages.length === 0) {
-      return jsonError('El campo "messages" es requerido', 400);
+    if (!Array.isArray(messages) || messages.length === 0 || messages.length > 50) {
+      return jsonError('El campo "messages" es requerido y debe ser un arreglo válido', 400);
+    }
+
+    for (const m of messages) {
+      if (!m || typeof m !== 'object' || typeof m.role !== 'string' || typeof m.content !== 'string') {
+        return jsonError('Estructura de mensaje inválida', 400);
+      }
     }
 
     // Sanitizar — Groq usa el mismo formato que OpenAI (role: user/assistant)

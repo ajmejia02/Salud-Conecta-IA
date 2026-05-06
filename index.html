@@ -81,10 +81,10 @@
   <!-- ══════════════════════════════════════
        🔒 MODAL DE PRIVACIDAD
        ══════════════════════════════════════ -->
-  <div id="privacy-modal" class="modal-overlay" style="display:none;">
+  <dialog id="privacy-modal" class="modal-overlay" aria-labelledby="privacy-modal-title">
     <div class="modal-content">
       <div class="modal-header">
-        <h2>⚠️ Aviso importante de salud</h2>
+        <h2 id="privacy-modal-title">⚠️ Aviso importante de salud</h2>
       </div>
       <div class="modal-body">
         <p><strong>Salud-Conecta AI</strong> es una herramienta de orientación preventiva, <u>no un servicio médico profesional</u>.</p>
@@ -484,10 +484,10 @@
   </main>
 
   <!-- 🚨 Modal Emergencia -->
-  <div id="emergency-modal" class="modal-overlay" style="display:none;">
+  <dialog id="emergency-modal" class="modal-overlay" aria-labelledby="emergency-modal-title">
     <div class="modal-content">
       <div class="modal-header">
-        <h2 style="color:var(--danger);">🚨 Emergencia médica</h2>
+        <h2 id="emergency-modal-title" style="color:var(--danger);">🚨 Emergencia médica</h2>
       </div>
       <div class="modal-body">
         <p>Si estás en Granada con alguno de estos síntomas, actúá ahora:</p>
@@ -508,10 +508,10 @@
   </div>
 
   <!-- 📤 Modal Exportación -->
-  <div id="export-modal" class="modal-overlay" style="display:none;">
+  <dialog id="export-modal" class="modal-overlay" aria-labelledby="export-modal-title">
     <div class="modal-content">
       <div class="modal-header">
-        <h2>📤 Exportar conversación</h2>
+        <h2 id="export-modal-title">📤 Exportar conversación</h2>
       </div>
       <div class="modal-body">
         <p><strong>Advertencia:</strong> Este archivo contiene información de salud. Compartilo con responsabilidad.</p>
@@ -547,7 +547,7 @@
         <button id="btn-close-export" class="btn-secondary">Cerrar</button>
       </div>
     </div>
-  </div>
+  </dialog>
 
   <!-- 🔄 Banner de nueva versión disponible -->
   <div id="update-banner" style="display:none;">
@@ -601,10 +601,11 @@
         <button id="btn-close-install-instructions" class="btn-secondary">Cerrar</button>
       </div>
     </div>
-  </div>
+  </dialog>
 
   <!-- Scripts -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="data.js?v=16"></script>
   <script src="base-datos-salud.js?v=16"></script>
   <script src="app.js?v=16"></script>
 </body>

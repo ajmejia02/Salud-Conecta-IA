@@ -30,6 +30,7 @@ const SHELL_ASSETS = [
   './index.html',
   './styles.css',
   './app.js',
+  './data.js',
   './base-datos-salud.js',
   './manifest.json',
   './icon-48-v14.png',
